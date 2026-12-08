@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anneal has moved to Forge</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://forge.phivo.dev/">
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:34rem;margin:20vh auto;padding:0 1.5rem;color:#1c1a17;background:#f6f3ec}a{color:#b3461f}</style>
+</head><body>
+<h1>Anneal is now part of Forge</h1>
+<p>Taking you there with your progress. If nothing happens, <a id="go" href="https://forge.phivo.dev/">open Forge</a>.</p>
+<script>
+var FORGE = "https://forge.phivo.dev";
+function go(keys, to, vi) {
+  if (vi && to.indexOf("/vi/") !== 0) to = "/vi" + to;
+  var url = keys.length
+    ? FORGE + "/import/#done=" + encodeURIComponent(keys.join(",")) + "&to=" + encodeURIComponent(to)
+    : FORGE + to;
+  location.replace(url);
+  var a = document.getElementById("go"); if (a) a.href = url;
+}
+function read(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+function seg(re) { var m = location.pathname.match(re); return m ? m[1] : null; }
+
+var keys = ((read("anneal.v1") || {}).done || []).map(function (d) { return "anneal/" + d; });
+var h = location.hash.replace(/^#/, "");
+var to = /^l-[\w-]+$/.test(h) ? "/anneal/" + h.slice(2) + "/" : /^(glossary|sheet|errors)$/.test(h) ? "/" + h + "/" : "/#anneal";
+go(keys, to, false);
+</script>
+</body></html>

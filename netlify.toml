@@ -1,9 +1,10 @@
+# This course moved to https://forge.phivo.dev. Every path serves the redirect page,
+# which carries this browser's progress across and lands on the same lesson.
 [build]
-  command = "python3 build.py"
-  publish = "site"
+  command = ""
+  publish = "redirect"
 
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
